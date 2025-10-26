@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/2.0.8/aframe/build/aframe-ar.js"></script>
+    <!-- Componente de partículas -->
+    <script src="https://cdn.jsdelivr.net/gh/IdeaSpaceVR/aframe-particle-system-component@1.0.3/dist/aframe-particle-system-component.min.js"></script>
+  </head>
+  <body style="margin: 0; overflow: hidden;">
+    <a-scene embedded arjs>
+      <!-- Marcador Hiro -->
+      <a-marker preset="hiro">
+        <!-- Luz cálida -->
+        <a-entity light="type: point; intensity: 1.5; distance: 5; color: #ff6600" position="0 1 1"></a-entity>
+
+        <!-- Sistema de partículas (aura flotante) -->
+        <a-entity
+          particle-system="preset: dust; color: #ff3300, #ff9900; particleCount: 1000; size: 0.1; opacity: 0.8"
+          position="0 0 0"
+        ></a-entity>
+
+        <!-- Modelo del demonio con animaciones -->
+        <a-entity
+          gltf-model="diablo.glb"
+          scale="2.2 2.2 2.2"
+          position="0 0 0"
+          rotation="0 180 0"
+          animation__flotar="property: position; to: 0 0.8 0; dur: 1800; dir: alternate; loop: true; easing: easeInOutSine"
+          animation__rotar="property: rotation; to: 0 540 0; dur: 6000; loop: true; easing: linear"
+          animation__brillo="property: scale; to: 2.4 2.4 2.4; dur: 1200; dir: alternate; loop: true; easing: easeInOutQuad"
+          sound="src: url('https://cdn.pixabay.com/audio/2022/02/16/audio_7b4f25b345.mp3'); autoplay: false; loop: true; volume: 0.5"
+        ></a-entity>
+      </a-marker>
+
+      <!-- Cámara -->
+      <a-entity camera></a-entity>
+    </a-scene>
+
+    <script>
+      // Reproducir el sonido solo cuando el marcador se detecta
+      document.querySelector('a-marker').addEventListener('markerFound', () => {
+        document.querySelector('[sound]').components.sound.playSound();
+      });
+
+      // Detener el sonido cuando se pierde el marcador
+      document.querySelector('a-marker').addEventListener('markerLost', () => {
+        document.querySelector('[sound]').components.sound.stopSound();
+      });
+    </script>
+  </body>
+</html>
